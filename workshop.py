@@ -31,7 +31,7 @@ DESCRIPTION = (
     "Remember to right click a dispenser to enable Auto Blend."
 )
 # Sent as the item's whole tag list on every upload.
-TAGS = ["QoL", "Utilities"]
+TAGS = ["QoL", "Quality of Life", "Utilities"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, "dist", "DragToFeed")
