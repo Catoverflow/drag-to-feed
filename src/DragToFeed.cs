@@ -63,33 +63,6 @@ namespace DragToFeed
 			return (dispenser != null && dispenser.IsTag("FEED_DISPENSER_TAG")) ? dispenser : null;
 		}
 
-		// MachineFeedDispenser.FlushPendingAutoBlend, where the game has it: the release build
-		// (0.46D) does not, so it is looked up rather than called by name. There the blend
-		// below does the same work.
-		private static System.Func<GameInventory, bool> flush;
-
-		private static bool flushSought;
-
-		private static bool Flush(GameInventory storage)
-		{
-			if (!flushSought)
-			{
-				flushSought = true;
-				try
-				{
-					System.Reflection.MethodInfo found = AccessTools.Method(typeof(MachineFeedDispenser), "FlushPendingAutoBlend", new System.Type[] { typeof(GameInventory) });
-					if (found != null)
-					{
-						flush = (System.Func<GameInventory, bool>)System.Delegate.CreateDelegate(typeof(System.Func<GameInventory, bool>), found);
-					}
-				}
-				catch (System.Exception)
-				{
-				}
-			}
-			return flush != null && flush(storage);
-		}
-
 		// Blends what is waiting in a dispenser's storage so the next food fits, the way the
 		// dispenser itself would. True when that freed anything.
 		//
@@ -105,8 +78,8 @@ namespace DragToFeed
 				return false;
 			}
 			// Food added a moment ago, still waiting for the game's end-of-frame blend. The
-			// beta's hoppers make room the same way.
-			if (Flush(storage))
+			// game's hoppers make room the same way.
+			if (MachineFeedDispenser.FlushPendingAutoBlend(storage))
 			{
 				return true;
 			}
